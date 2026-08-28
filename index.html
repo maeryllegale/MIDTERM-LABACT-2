@@ -1,0 +1,1348 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>The Starry Night | A Closer Look at Van Gogh's Sky</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,900;1,600;1,700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Cinzel:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+      }
+
+      .menu-check {
+        display: none;
+      }
+
+      .dock-toggle {
+        cursor: pointer;
+      }
+
+      .mobile-menu {
+        display: none;
+      }
+
+      .menu-check:checked ~ .mobile-menu {
+        display: block;
+      }
+
+      .art-details {
+        height: 100%;
+      }
+
+      .art-details summary {
+        list-style: none;
+        cursor: pointer;
+      }
+
+      .art-details summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .art-details[open] .art-card {
+        transform: translateY(-4px);
+      }
+
+      .art-details[open] .overlay {
+        opacity: 0;
+      }
+
+      .art-info {
+        margin-top: 10px;
+        padding: 1.2rem;
+        border: 1px solid rgba(212, 175, 106, 0.25);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--muted);
+        animation: reveal 0.25s ease;
+      }
+
+      @keyframes reveal {
+        from {
+          opacity: 0;
+          transform: translateY(-5px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .slider {
+        position: relative;
+        overflow: hidden;
+        border-radius: 16px;
+      }
+
+      .slider input {
+        display: none;
+      }
+
+      .slides {
+        display: flex;
+        width: 300%;
+        transition: transform 0.5s ease;
+      }
+
+      .slide {
+        width: 33.3333%;
+        flex-shrink: 0;
+      }
+
+      #slide1:checked ~ .slides {
+        transform: translateX(0);
+      }
+
+      #slide2:checked ~ .slides {
+        transform: translateX(-33.3333%);
+      }
+
+      #slide3:checked ~ .slides {
+        transform: translateX(-66.6666%);
+      }
+
+      .slider-controls {
+        position: absolute;
+        bottom: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 8px;
+        z-index: 10;
+      }
+
+      .slider-controls label {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      .slider-controls label:hover {
+        background: white;
+      }
+
+      .cat-pills .nav-link {
+        cursor: pointer;
+      }
+
+      .cat-pills .nav-link:hover {
+        transform: translateY(-2px);
+      }
+
+      .form-control,
+      .form-select {
+        border-radius: 8px;
+      }
+
+      .art-card {
+        overflow: hidden;
+        height: 100%;
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+
+      .art-card:hover {
+        transform: translateY(-5px);
+      }
+
+      @media (max-width: 991px) {
+        .desktop-dock {
+          display: none;
+        }
+
+        .mobile-dock {
+          display: block;
+        }
+      }
+
+      @media (min-width: 992px) {
+        .mobile-dock {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="brand-float">
+      <span class="star"></span>
+      The Starry Night
+    </div>
+
+    <nav class="navbar dock-navbar" aria-label="Primary">
+      <div class="dock-pill position-relative">
+        <!-- CSS CHECKBOX -->
+        <input type="checkbox" id="menuCheck" class="menu-check" />
+
+        <label for="menuCheck" class="dock-toggle" aria-label="Open menu">
+          <i class="bi bi-stars"></i>
+        </label>
+
+        <div class="dock-sep"></div>
+
+        <a class="dock-link active" href="#home">
+          <i class="bi bi-house-door-fill"></i>
+          <span class="dock-label">Home</span>
+        </a>
+
+        <a class="dock-link" href="#gallery">
+          <i class="bi bi-grid-3x3-gap-fill"></i>
+          <span class="dock-label">Details</span>
+        </a>
+
+        <a class="dock-link" href="#categories">
+          <i class="bi bi-moon-stars-fill"></i>
+          <span class="dock-label">Categories</span>
+        </a>
+
+        <a class="dock-link" href="#about">
+          <i class="bi bi-info-circle-fill"></i>
+          <span class="dock-label">Story</span>
+        </a>
+
+        <a class="dock-link" href="#contact">
+          <i class="bi bi-envelope-fill"></i>
+          <span class="dock-label">Ask</span>
+        </a>
+
+        <!-- CSS-ONLY MENU -->
+
+        <div class="mobile-menu">
+          <div class="dock-menu-card">
+            <p class="eyebrow mb-2">The Starry Night</p>
+
+            <a href="#home">Home</a>
+            <a href="#gallery">Details</a>
+            <a href="#categories">Categories</a>
+            <a href="#about">The Story</a>
+            <a href="#contact">Ask a Question</a>
+
+            <a href="#gallery" class="btn btn-gold w-100 mt-2 border-0">
+              Explore the Painting
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero" id="home">
+      <div class="container">
+        <div class="row align-items-center gy-5">
+          <div class="col-12 col-lg-7">
+            <span class="eyebrow"> Saint-Rémy-de-Provence · June 1889 </span>
+
+            <h1 class="hero-title mt-3">
+              One canvas.<br />
+              One restless <em>sky</em>.<br />
+              A closer look.
+            </h1>
+
+            <p class="hero-lead">
+              This site is devoted entirely to a single painting — Vincent van
+              Gogh's
+              <em style="color: var(--gold-soft)"> The Starry Night </em>. Zoom
+              into its swirls, its village, its cypress tree, and the year of
+              his life that produced it.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3 mt-4">
+              <a href="#gallery" class="btn-gold">
+                <i class="bi bi-grid-3x3-gap-fill me-1"></i>
+                Explore the Details
+              </a>
+
+              <a href="#about" class="btn-outline-night">
+                The Story Behind It
+                <i class="bi bi-arrow-down-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-5">
+            <div class="painting-frame">
+              <img
+                src="VanGoghStarryNight.jpg"
+                alt="The Starry Night by Vincent van Gogh, 1889"
+              />
+            </div>
+
+            <div class="plaque">
+              <div class="t1">The Starry Night</div>
+
+              <div class="t2">
+                Vincent van Gogh · 1889 · Oil on canvas, 73.7 × 92.1 cm · MoMA,
+                New York
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATISTICS -->
+
+      <div class="container mt-5">
+        <div class="row stat-strip py-4 text-center g-4">
+          <div class="col-6 col-md-3">
+            <div class="stat-num">1889</div>
+
+            <div class="stat-label">Year It Was Painted</div>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="stat-num">73.7×92.1</div>
+
+            <div class="stat-label">Centimeters, Oil on Canvas</div>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="stat-num">11</div>
+
+            <div class="stat-label">Stars Traditionally Counted</div>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="stat-num">1941</div>
+
+            <div class="stat-label">Year MoMA Acquired It</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="about" class="py-5">
+      <div class="container py-4">
+        <div class="row align-items-center gy-5">
+          <div class="col-12 col-lg-6 order-2 order-lg-1">
+            <span class="eyebrow"> The Story Behind It </span>
+
+            <h2 class="scribble-heading mt-3 mb-4">
+              Painted from memory, not from life.
+            </h2>
+
+            <p style="color: var(--muted)">
+              In June 1889, Van Gogh was a voluntary patient at the
+              Saint-Paul-de-Mausole asylum in Saint-Rémy-de-Provence, about a
+              year before his death. Unusually for him, he painted this scene
+              mostly from memory and imagination rather than directly from what
+              he could see.
+            </p>
+
+            <p class="mb-4" style="color: var(--muted)">
+              He mentioned the painting to his brother Theo almost in passing,
+              and seemed to think less of it than his daytime work. It would
+              take more than fifty years before it became one of the most
+              recognized images in the world.
+            </p>
+
+            <!-- NATIVE HTML ACCORDION -->
+
+            <div class="accordion accordion-pigment">
+              <details>
+                <summary class="accordion-button">
+                  <i class="bi bi-window me-2"></i>
+                  Did he really see this view?
+                </summary>
+
+                <div class="accordion-body">
+                  Only partly. The hills and sky may echo what he saw facing
+                  east from his asylum room, but the village was invented —
+                  closer to the towns of his childhood in the Netherlands than
+                  anything in Provence.
+                </div>
+              </details>
+
+              <details>
+                <summary class="accordion-button">
+                  <i class="bi bi-tree me-2"></i>
+                  Why the cypress tree?
+                </summary>
+
+                <div class="accordion-body">
+                  Van Gogh painted cypresses again and again in his last years.
+                  He once described them to Theo as beautiful as an Egyptian
+                  obelisk. In European tradition, the tree is associated with
+                  mourning and graveyards.
+                </div>
+              </details>
+
+              <details>
+                <summary class="accordion-button">
+                  <i class="bi bi-tools me-2"></i>
+                  What's this site built with?
+                </summary>
+
+                <div class="accordion-body">
+                  Plain HTML5, Bootstrap's responsive grid, and custom CSS. No
+                  JavaScript is required for the interactive elements on this
+                  page.
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-6 order-1 order-lg-2">
+            <div class="modal-img-wrap" style="aspect-ratio: 3/4">
+              <img
+                src="Cypress.jpg"
+                alt="The village and cypress tree in The Starry Night"
+                style="transform: scale(1.9); transform-origin: 22% 60%"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="categories" class="py-5">
+      <div class="container">
+        <div class="mb-4">
+          <span class="eyebrow"> Six Ways to Look </span>
+
+          <h2 class="mt-2" style="font-weight: 700; font-style: italic">
+            One painting, six lenses
+          </h2>
+        </div>
+
+        <!-- CATEGORY NAVIGATION -->
+
+        <div class="cat-pills d-flex flex-wrap gap-2 mb-5">
+          <a href="#gallery" class="nav-link active">
+            <span class="swatch" style="background: var(--gold)"> </span>
+
+            All Details
+          </a>
+
+          <a href="#sky" class="nav-link">
+            <span class="swatch" style="background: var(--sky)"> </span>
+
+            Sky
+          </a>
+
+          <a href="#village" class="nav-link">
+            <span class="swatch" style="background: var(--village)"> </span>
+
+            Village
+          </a>
+
+          <a href="#nature" class="nav-link">
+            <span class="swatch" style="background: var(--nature)"> </span>
+
+            Nature
+          </a>
+
+          <a href="#technique" class="nav-link">
+            <span class="swatch" style="background: var(--technique)"> </span>
+
+            Technique
+          </a>
+
+          <a href="#symbolism" class="nav-link">
+            <span class="swatch" style="background: var(--symbolism)"> </span>
+
+            Symbolism
+          </a>
+
+          <a href="#history" class="nav-link">
+            <span class="swatch" style="background: var(--history)"> </span>
+
+            History
+          </a>
+        </div>
+
+        <div class="row gy-5">
+          <div class="col-12 col-lg-8">
+            <div class="slider">
+              <input type="radio" name="slides" id="slide1" checked />
+
+              <input type="radio" name="slides" id="slide2" />
+
+              <input type="radio" name="slides" id="slide3" />
+
+              <div class="slides">
+                <div class="css-snap-slider">
+  <div class="snap-track">
+    
+    <div class="auto-slider">
+  <div class="auto-track">
+    
+    <!-- SLIDE 1 -->
+    <div class="auto-slide">
+      <div class="frame-box">
+        <img src="SKY.jpg" alt="The swirling sky" />
+      </div>
+      <div class="slide-caption">
+        <h5>The Great Swirl</h5>
+        <p>At least two overlapping spirals, painted wet-on-wet.</p>
+      </div>
+    </div>
+
+    <!-- SLIDE 2 -->
+    <div class="auto-slide">
+      <div class="frame-box">
+        <img src="CypressTree.jpg" alt="The cypress tree" />
+      </div>
+      <div class="slide-caption">
+        <h5>The Cypress Tree</h5>
+        <p>Van Gogh described cypresses as beautiful as an Egyptian obelisk.</p>
+      </div>
+    </div>
+
+    <!-- SLIDE 3 -->
+    <div class="auto-slide">
+      <div class="frame-box">
+        <img src="village.webp" alt="The sleeping village" />
+      </div>
+      <div class="slide-caption">
+        <h5>The Sleeping Village</h5>
+        <p>Imagined rather than directly copied from the view.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+          <!-- NUMBERS -->
+
+          <div class="col-12 col-lg-4 spotlight-side panel p-4">
+            <h5
+              class="label text-uppercase"
+              style="font-size: 0.82rem; color: var(--gold)"
+            >
+              By the Numbers
+            </h5>
+
+            <div class="side-card mt-3">
+              <span class="cat-badge" style="background: var(--history)">
+                History
+              </span>
+
+              <strong class="d-block mt-2"> Only one sale </strong>
+
+              <p class="mb-0 small" style="color: var(--muted)">
+                Van Gogh is widely believed to have sold just a single painting
+                during his lifetime.
+              </p>
+            </div>
+
+            <div class="side-card mt-3">
+              <span class="cat-badge" style="background: var(--symbolism)">
+                Symbolism
+              </span>
+
+              <strong class="d-block mt-2"> Thirteen months </strong>
+
+              <p class="mb-0 small" style="color: var(--muted)">
+                Roughly how long after finishing this painting he died in July
+                1890.
+              </p>
+            </div>
+
+            <div class="side-card mt-3">
+              <span class="cat-badge" style="background: var(--sky)">
+                Sky
+              </span>
+
+              <strong class="d-block mt-2"> A long way to MoMA </strong>
+
+              <p class="mb-0 small" style="color: var(--muted)">
+                The canvas reached New York in 1941, more than fifty years after
+                it was painted.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="py-5">
+      <div class="container">
+        <div class="text-center mb-5">
+          <span class="eyebrow"> Twelve Details, One Canvas </span>
+
+          <h2
+            class="mt-2"
+            style="font-weight: 700; font-size: 2.3rem; font-style: italic"
+          >
+            Look Closer
+          </h2>
+
+          <p class="mx-auto" style="max-width: 34rem; color: var(--muted)">
+            Click any card to reveal more information about that detail of
+            Vincent van Gogh's
+            <em>The Starry Night</em>.
+          </p>
+        </div>
+
+        <div
+          class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4"
+        >
+          <div class="col" id="sky">
+            <details class="art-details">
+              <summary class="art-card">
+                <div class="thumb-wrap">
+                  <img
+                    src="SKY.jpg"
+                    alt="The Great Swirl"
+                    style="transform: scale(2.6); transform-origin: 58% 30%"
+                  />
+
+                  <div class="overlay">
+                    <div>
+                      <span class="cat-badge" style="background: var(--sky)">
+                        Sky
+                      </span>
+
+                      <div class="text-white mt-2 small">Click to explore</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cap">
+                  <h3>The Great Swirl</h3>
+
+                  <div class="artist">Detail · The Starry Night</div>
+                </div>
+              </summary>
+
+              <div class="art-info">
+                <span class="cat-badge" style="background: var(--sky)">
+                  Sky
+                </span>
+
+                <p>
+                  The sky's turbulence isn't one spiral but at least two
+                  overlapping ones, painted wet-on-wet so the blues and whites
+                  fold into each other.
+                </p>
+              </div>
+            </details>
+          </div>
+
+          <div class="col">
+            <details class="art-details">
+              <summary class="art-card">
+                <div class="thumb-wrap">
+                  <img
+                    src="MOON.jpg"
+                    alt="The Crescent Moon"
+                    style="transform: scale(3.2); transform-origin: 88% 14%"
+                  />
+
+                  <div class="overlay">
+                    <div>
+                      <span class="cat-badge" style="background: var(--sky)">
+                        Sky
+                      </span>
+
+                      <div class="text-white mt-2 small">Click to explore</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cap">
+                  <h3>The Crescent Moon</h3>
+
+                  <div class="artist">Detail · The Starry Night</div>
+                </div>
+              </summary>
+
+              <div class="art-info">
+                <span class="cat-badge" style="background: var(--sky)">
+                  Sky
+                </span>
+
+                <p>
+                  Van Gogh painted the moon as a glowing disc rather than a
+                  literal crescent. The sky is an artistic interpretation rather
+                  than a precise record of one night.
+                </p>
+              </div>
+            </details>
+          </div>
+
+          <div class="col" id="village">
+            <details class="art-details">
+              <summary class="art-card">
+                <div class="thumb-wrap">
+                  <img
+                    src="village.webp"
+                    alt="The Sleeping Village"
+                    style="transform: scale(2.6); transform-origin: 45% 82%"
+                  />
+
+                  <div class="overlay">
+                    <div>
+                      <span
+                        class="cat-badge"
+                        style="background: var(--village)"
+                      >
+                        Village
+                      </span>
+
+                      <div class="text-white mt-2 small">Click to explore</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cap">
+                  <h3>The Sleeping Village</h3>
+
+                  <div class="artist">Detail · The Starry Night</div>
+                </div>
+              </summary>
+
+              <div class="art-info">
+                <span class="cat-badge" style="background: var(--village)">
+                  Village
+                </span>
+
+                <p>
+                  The huddled rooftops don't match the real view from Van Gogh's
+                  asylum window. The village was added from memory and
+                  imagination.
+                </p>
+              </div>
+            </details>
+          </div>
+
+          <div class="col">
+            <details class="art-details">
+              <summary class="art-card">
+                <div class="thumb-wrap">
+                  <img
+                    src="church.jpg"
+                    alt="The Church Spire"
+                    style="transform: scale(3.6); transform-origin: 50% 78%"
+                  />
+
+                  <div class="overlay">
+                    <div>
+                      <span
+                        class="cat-badge"
+                        style="background: var(--village)"
+                      >
+                        Village
+                      </span>
+
+                      <div class="text-white mt-2 small">Click to explore</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cap">
+                  <h3>The Church Spire</h3>
+
+                  <div class="artist">Detail · The Starry Night</div>
+                </div>
+              </summary>
+
+              <div class="art-info">
+                <span class="cat-badge" style="background: var(--village)">
+                  Village
+                </span>
+
+                <p>
+                  The unusually tall and narrow spire has often been interpreted
+                  as an echo of the Dutch churches Van Gogh knew during his
+                  childhood.
+                </p>
+              </div>
+            </details>
+          </div>
+
+          <div class="col" id="nature">
+            <details class="art-details">
+              <summary class="art-card">
+                <div class="thumb-wrap">
+                  <img
+                    src="Cypress.jpg"
+                    alt="The Cypress Tree"
+                    style="transform: scale(2.4); transform-origin: 14% 55%"
+                  />
+
+                  <div class="overlay">
+                    <div>
+                      <span class="cat-badge" style="background: var(--nature)">
+                        Nature
+                      </span>
+
+                      <div class="text-white mt-2 small">Click to explore</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cap">
+                  <h3>The Cypress Tree</h3>
+
+                  <div class="artist">Detail · The Starry Night</div>
+                </div>
+              </summary>
+
+              <div class="art-info">
+                <span class="cat-badge" style="background: var(--nature)">
+                  Nature
+                </span>
+
+                <p>
+                  Van Gogh described cypresses as beautiful as an Egyptian
+                  obelisk. He painted them repeatedly during his final years.
+                </p>
+              </div>
+            </details>
+          </div>
+
+          <div class="col">
+            <details class="art-details">
+              <summary class="art-card">
+                <div class="thumb-wrap">
+                  <img
+                    src="VanGoghStarryNight.jpg"
+                    alt="The Rolling Hills"
+                    style="transform: scale(2.3); transform-origin: 50% 68%"
+                  />
+
+                  <div class="overlay">
+                    <div>
+                      <span class="cat-badge" style="background: var(--nature)">
+                        Nature
+                      </span>
+
+                      <div class="text-white mt-2 small">Click to explore</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cap">
+                  <h3>The Rolling Hills</h3>
+
+                  <div class="artist">Detail · The Starry Night</div>
+                </div>
+              </summary>
+
+              <div class="art-info">
+                <span class="cat-badge" style="background: var(--nature)">
+                  Nature
+                </span>
+
+                <p>
+                  The dark, undulating hills use rhythmic brushwork that
+                  visually connects the land with the moving sky.
+                </p>
+              </div>
+            </details>
+          </div>
+
+          <div class="col" id="technique">
+            <details class="art-details">
+              <summary class="art-card">
+                <div class="thumb-wrap">
+                  <img
+                    src="paintingstyle.jpg"
+                    alt="Impasto Brushwork"
+                    style="transform: scale(4.6); transform-origin: 60% 25%"
+                  />
+
+                  <div class="overlay">
+                    <div>
+                      <span
+                        class="cat-badge"
+                        style="background: var(--technique)"
+                      >
+                        Technique
+                      </span>
+
+                      <div class="text-white mt-2 small">Click to explore</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cap">
+                  <h3>Impasto Brushwork</h3>
+
+                  <div class="artist">Detail · The Starry Night</div>
+                </div>
+              </summary>
+
+              <div class="art-info">
+                <span class="cat-badge" style="background: var(--technique)">
+                  Technique
+                </span>
+
+                <p>
+                  Thick ridges of paint remain visible on the surface. This
+                  technique is called impasto and gives the painting its strong
+                  physical texture.
+                </p>
+              </div>
+            </details>
+          </div>
+
+          <div class="col">
+            <details class="art-details">
+              <summary class="art-card">
+                <div class="thumb-wrap">
+                  <img
+                    src="blues.jpg"
+                    alt="The Palette of Blues"
+                    style="transform: scale(4); transform-origin: 30% 40%"
+                  />
+
+                  <div class="overlay">
+                    <div>
+                      <span
+                        class="cat-badge"
+                        style="background: var(--technique)"
+                      >
+                        Technique
+                      </span>
+
+                      <div class="text-white mt-2 small">Click to explore</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cap">
+                  <h3>The Palette of Blues</h3>
+
+                  <div class="artist">Detail · The Starry Night</div>
+                </div>
+              </summary>
+
+              <div class="art-info">
+                <span class="cat-badge" style="background: var(--technique)">
+                  Technique
+                </span>
+
+                <p>
+                  The sky moves through several shades of blue, from dark indigo
+                  to lighter blue, built through layered visible strokes.
+                </p>
+              </div>
+            </details>
+          </div>
+
+          <div class="col" id="symbolism">
+            <details class="art-details">
+              <summary class="art-card">
+                <div class="thumb-wrap">
+                  <img
+                    src="heavens.jpg"
+                    alt="Reaching Toward Heaven"
+                    style="transform: scale(2.9); transform-origin: 16% 35%"
+                  />
+
+                  <div class="overlay">
+                    <div>
+                      <span
+                        class="cat-badge"
+                        style="background: var(--symbolism)"
+                      >
+                        Symbolism
+                      </span>
+
+                      <div class="text-white mt-2 small">Click to explore</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cap">
+                  <h3>Reaching Toward Heaven</h3>
+
+                  <div class="artist">Detail · The Starry Night</div>
+                </div>
+              </summary>
+
+              <div class="art-info">
+                <span class="cat-badge" style="background: var(--symbolism)">
+                  Symbolism
+                </span>
+
+                <p>
+                  Cypress trees were strongly associated with mourning and
+                  graveyards in European visual traditions.
+                </p>
+              </div>
+            </details>
+          </div>
+
+          <div class="col">
+            <details class="art-details">
+              <summary class="art-card">
+                <div class="thumb-wrap">
+                  <img
+                    src="village.webp"
+                    alt="A Village He Never Saw"
+                    style="transform: scale(2.6); transform-origin: 55% 85%"
+                  />
+
+                  <div class="overlay">
+                    <div>
+                      <span
+                        class="cat-badge"
+                        style="background: var(--symbolism)"
+                      >
+                        Symbolism
+                      </span>
+
+                      <div class="text-white mt-2 small">Click to explore</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cap">
+                  <h3>A Village He Never Saw</h3>
+
+                  <div class="artist">Detail · The Starry Night</div>
+                </div>
+              </summary>
+
+              <div class="art-info">
+                <span class="cat-badge" style="background: var(--symbolism)">
+                  Symbolism
+                </span>
+
+                <p>
+                  The village was largely created from memory and imagination
+                  rather than copied directly from the landscape outside his
+                  window.
+                </p>
+              </div>
+            </details>
+          </div>
+
+          <div class="col" id="history">
+            <details class="art-details">
+              <summary class="art-card">
+                <div class="thumb-wrap">
+                  <img
+                    src="Asylum.jpg"
+                    alt="Painted at Saint-Paul-de-Mausole"
+                    style="transform: scale(1.15); transform-origin: 50% 45%"
+                  />
+
+                  <div class="overlay">
+                    <div>
+                      <span
+                        class="cat-badge"
+                        style="background: var(--history)"
+                      >
+                        History
+                      </span>
+
+                      <div class="text-white mt-2 small">Click to explore</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cap">
+                  <h3>Painted at Saint-Paul-de-Mausole</h3>
+
+                  <div class="artist">Detail · The Starry Night</div>
+                </div>
+              </summary>
+
+              <div class="art-info">
+                <span class="cat-badge" style="background: var(--history)">
+                  History
+                </span>
+
+                <p>
+                  Van Gogh painted The Starry Night in June 1889 while a
+                  voluntary patient at the Saint-Paul-de-Mausole asylum.
+                </p>
+              </div>
+            </details>
+          </div>
+
+          <div class="col">
+            <details class="art-details">
+              <summary class="art-card">
+                <div class="thumb-wrap">
+                  <img src="window.jpg" alt="From Asylum Window to MoMA Wall" />
+
+                  <div class="overlay">
+                    <div>
+                      <span
+                        class="cat-badge"
+                        style="background: var(--history)"
+                      >
+                        History
+                      </span>
+
+                      <div class="text-white mt-2 small">Click to explore</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cap">
+                  <h3>From Asylum Window to MoMA Wall</h3>
+
+                  <div class="artist">Detail · The Starry Night</div>
+                </div>
+              </summary>
+
+              <div class="art-info">
+                <span class="cat-badge" style="background: var(--history)">
+                  History
+                </span>
+
+                <p>
+                  The painting entered the collection of the Museum of Modern
+                  Art in New York in 1941.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+     CONTACT
+     ========================================================= -->
+
+    <section id="contact" class="py-5">
+      <div class="container py-4">
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-9">
+            <div class="contact-card p-4 p-md-5">
+              <div class="row gy-4">
+                <div class="col-12 col-md-5">
+                  <span class="eyebrow"> Still Curious? </span>
+
+                  <h2
+                    class="mt-2 mb-3"
+                    style="font-weight: 700; font-style: italic"
+                  >
+                    Ask a question about the painting
+                  </h2>
+
+                  <p style="color: var(--muted)">
+                    Whether it's about the brushwork, the asylum year, or how
+                    the canvas ended up in New York — send it over.
+                  </p>
+                </div>
+
+                <div class="col-12 col-md-7">
+                  <!-- Native HTML form validation -->
+
+                  <form action="#contact" method="get">
+                    <div class="row g-3">
+                      <div class="col-12 col-sm-6">
+                        <label class="form-label label small text-uppercase">
+                          Name
+                        </label>
+
+                        <input
+                          type="text"
+                          class="form-control"
+                          placeholder="Your name"
+                          required
+                        />
+                      </div>
+
+                      <div class="col-12 col-sm-6">
+                        <label class="form-label label small text-uppercase">
+                          Email
+                        </label>
+
+                        <input
+                          type="email"
+                          class="form-control"
+                          placeholder="you@example.com"
+                          required
+                        />
+                      </div>
+
+                      <div class="col-12">
+                        <label class="form-label label small text-uppercase">
+                          Topic
+                        </label>
+
+                        <select class="form-select">
+                          <option>Composition &amp; symbolism</option>
+
+                          <option>Van Gogh's life</option>
+
+                          <option>Visiting the painting</option>
+
+                          <option>Something else</option>
+                        </select>
+                      </div>
+
+                      <div class="col-12">
+                        <label class="form-label label small text-uppercase">
+                          Question
+                        </label>
+
+                        <textarea
+                          class="form-control"
+                          rows="4"
+                          placeholder="What would you like to know?"
+                          required
+                        ></textarea>
+                      </div>
+
+                      <div class="col-12">
+                        <button
+                          type="submit"
+                          class="btn btn-gold w-100 border-0"
+                          style="padding: 0.75rem"
+                        >
+                          <i class="bi bi-send-fill me-2"></i>
+
+                          Send It Over
+                        </button>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+     FOOTER
+     ========================================================= -->
+
+    <footer class="pt-5 pb-4">
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-12 col-md-4">
+            <h4
+              style="
+                font-family: var(--font-display);
+                font-weight: 700;
+                font-style: italic;
+              "
+            >
+              <span style="color: var(--gold)"> ✶ </span>
+
+              The Starry Night
+            </h4>
+
+            <p class="small" style="color: var(--muted)">
+              A small study site built around one painting by Vincent van Gogh —
+              its sky, its village, its cypress tree, and the year of his life
+              that made it.
+            </p>
+
+            <div class="d-flex gap-2 mt-3">
+              <a href="#" class="social" aria-label="Instagram">
+                <i class="bi bi-instagram"></i>
+              </a>
+
+              <a href="#" class="social" aria-label="Pinterest">
+                <i class="bi bi-pinterest"></i>
+              </a>
+
+              <a href="#" class="social" aria-label="Journal">
+                <i class="bi bi-journal-richtext"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-2">
+            <h6 class="label text-uppercase small" style="color: var(--gold)">
+              Explore
+            </h6>
+
+            <ul class="list-unstyled small" style="color: var(--muted)">
+              <li class="mb-2">
+                <a href="#gallery"> Details </a>
+              </li>
+
+              <li class="mb-2">
+                <a href="#categories"> Categories </a>
+              </li>
+
+              <li class="mb-2">
+                <a href="#about"> The Story </a>
+              </li>
+
+              <li class="mb-2">
+                <a href="#contact"> Ask </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-md-2">
+            <h6 class="label text-uppercase small" style="color: var(--gold)">
+              Lenses
+            </h6>
+
+            <ul class="list-unstyled small" style="color: var(--muted)">
+              <li class="mb-2">
+                <a href="#sky">Sky</a>
+              </li>
+
+              <li class="mb-2">
+                <a href="#village">Village</a>
+              </li>
+
+              <li class="mb-2">
+                <a href="#nature">Nature</a>
+              </li>
+
+              <li class="mb-2">
+                <a href="#technique">Technique</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <h6 class="label text-uppercase small" style="color: var(--gold)">
+              Built With Bootstrap
+            </h6>
+
+            <p class="small" style="color: var(--muted)">
+              Navbar, Grid, Cards, CSS-only Slider, HTML Details, Forms, Badges,
+              Buttons, responsive layouts and custom CSS. Everything is
+              interactive without JavaScript.
+            </p>
+          </div>
+        </div>
+
+        <hr class="my-4" />
+
+        <div
+          class="d-flex flex-column flex-sm-row justify-content-between small"
+          style="color: var(--muted)"
+        >
+          <span>
+            © 2026 A student project, not affiliated with MoMA or the Van Gogh
+            Museum.
+          </span>
+
+          <span class="label"> The Starry Night · Van Gogh · 1889 </span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
